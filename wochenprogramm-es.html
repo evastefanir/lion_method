@@ -386,7 +386,6 @@ html[lang=es] .sn-u a{padding:8px 8px}
 <label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label>
 <label>Teléfono (opcional)<input name="telefon" type="tel" autocomplete="tel"></label>
 <label>Oferta<select name="paket" data-kp><option value="Lion Experience" selected>Lion Experience</option><option value="Lion Performance Lab">Lion Performance Lab</option><option value="Meine Woche (einzelne Sessions)">Mi semana (sesiones sueltas)</option><option value="Personal Training (mit oder ohne 4-Wochen-Plan)">Entrenamiento personal (con o sin plan de 4 semanas)</option><option value="Online: Coaching und Programming">Online: coaching y programación</option><option value="Massage mit Molly">Masaje con Molly</option><option value="Noch unsicher, bitte berate mich">Aún no lo sé, aconséjame por favor</option></select></label>
-<div class="krow kz" data-kz><label>Fechas preferidas<input name="zeitraum" data-wk placeholder="Elige las fechas: 1–4 semanas"></label><label>Número de personas<input name="personen" type="number" min="1" max="10" value="1"></label></div>
 <label><span data-kl>Tu mensaje</span><textarea name="ziel" rows="4" data-kt placeholder="p. ej., Estaré en la isla desde el miércoles y corro tres veces por semana. ¿Cómo puedo prepararme contigo para mi media maratón?"></textarea></label>
 <label class="chk"><input type="checkbox" name="datenschutz" required><span>He leído la <a href="datenschutz.html" target="_blank">política de privacidad</a> y acepto que se usen mis datos para tramitar mi consulta.</span></label>
 <button class="btn" type="submit">Enviar consulta sin compromiso</button></form></div>
@@ -546,7 +545,7 @@ t.onclick=function(){var o=u.classList.toggle("open");t.setAttribute("aria-expan
 var sel=f.querySelector("[data-kp]"),z=f.querySelector("[data-kz]"),l=f.querySelector("[data-kl]"),t=f.querySelector("[data-kt]");
 var D1="Tu mensaje",P1="p. ej., Estaré en la isla desde el miércoles y corro tres veces por semana. ¿Cómo puedo prepararme contigo para mi media maratón?";
 function up(){var v=sel.value,on=v.indexOf("Online")===0,pt=v.indexOf("Personal Training")===0;
-z.hidden=on;[].forEach.call(z.querySelectorAll("input"),function(i){i.disabled=on});
+if(z){z.hidden=on;[].forEach.call(z.querySelectorAll("input"),function(i){i.disabled=on})}
 if(on){l.textContent="¿Cuál es tu objetivo? ¿Cómo entrenas actualmente? ¿Cuánto tiempo tienes por semana y en qué necesitas apoyo?";t.placeholder="p. ej., Objetivo: primer maratón en otoño. Llevo dos años corriendo y tengo 4–5 horas por semana."}
 else if(pt){l.textContent="¿Qué te gustaría hacer mejor después de nuestra hora?";t.placeholder="p. ej., Correr el último kilómetro perdiendo menos fuerza."}
 else{l.textContent=D1;t.placeholder=P1}}

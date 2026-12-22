@@ -385,7 +385,6 @@ html[lang=es] .sn-u a{padding:8px 8px}
 <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
 <label>Telefon (optional)<input name="telefon" type="tel" autocomplete="tel"></label>
 <label>Angebot<select name="paket" data-kp><option selected>Lion Experience</option><option>Lion Performance Lab</option><option>Meine Woche (einzelne Sessions)</option><option>Personal Training (mit oder ohne 4-Wochen-Plan)</option><option>Online: Coaching und Programming</option><option>Massage mit Molly</option><option>Noch unsicher, bitte berate mich</option></select></label>
-<div class="krow kz" data-kz><label>Wunschzeitraum<input name="zeitraum" data-wk placeholder="Zeitraum wählen (1–4 Wochen)"></label><label>Anzahl der Personen<input name="personen" type="number" min="1" max="10" value="1"></label></div>
 <label><span data-kl>Deine Nachricht</span><textarea name="ziel" rows="4" data-kt placeholder="z. B. Ich bin ab Mittwoch auf der Insel und laufe dreimal pro Woche. Wie kann ich mich mit dir auf meinen Halbmarathon vorbereiten?"></textarea></label>
 <label class="chk"><input type="checkbox" name="datenschutz" required><span>Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span></label>
 <button class="btn" type="submit">Unverbindlich anfragen</button></form></div>
@@ -544,7 +543,7 @@ t.onclick=function(){var o=u.classList.toggle("open");t.setAttribute("aria-expan
 var sel=f.querySelector("[data-kp]"),z=f.querySelector("[data-kz]"),l=f.querySelector("[data-kl]"),t=f.querySelector("[data-kt]");
 var D1="Deine Nachricht",P1="z. B. Ich bin ab Mittwoch auf der Insel und laufe dreimal pro Woche. Wie kann ich mich mit dir auf meinen Halbmarathon vorbereiten?";
 function up(){var v=sel.value,on=v.indexOf("Online")===0,pt=v.indexOf("Personal Training")===0;
-z.hidden=on;[].forEach.call(z.querySelectorAll("input"),function(i){i.disabled=on});
+if(z){z.hidden=on;[].forEach.call(z.querySelectorAll("input"),function(i){i.disabled=on})}
 if(on){l.textContent="Was ist dein Ziel? Wie trainierst du aktuell? Wie viel Zeit hast du pro Woche und wobei brauchst du Unterstützung?";t.placeholder="z. B. Ziel: erster Marathon im Herbst. Ich laufe seit zwei Jahren und habe 4–5 Stunden pro Woche Zeit."}
 else if(pt){l.textContent="Was möchtest du nach unserer Stunde besser können?";t.placeholder="z. B. Mit weniger Kraftverlust über den letzten Kilometer laufen."}
 else{l.textContent=D1;t.placeholder=P1}}

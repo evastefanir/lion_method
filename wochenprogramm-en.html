@@ -386,7 +386,6 @@ html[lang=es] .sn-u a{padding:8px 8px}
 <label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Phone (optional)<input name="telefon" type="tel" autocomplete="tel"></label>
 <label>Offer<select name="paket" data-kp><option value="Lion Experience" selected>Lion Experience</option><option value="Lion Performance Lab">Lion Performance Lab</option><option value="Meine Woche (einzelne Sessions)">My week (individual sessions)</option><option value="Personal Training (mit oder ohne 4-Wochen-Plan)">Personal Training (with or without a four-week plan)</option><option value="Online: Coaching und Programming">Online — Coaching and Programming</option><option value="Massage mit Molly">Massage with Molly</option><option value="Noch unsicher, bitte berate mich">Not sure yet, please advise me</option></select></label>
-<div class="krow kz" data-kz><label>Preferred dates<input name="zeitraum" data-wk placeholder="Select dates (1–4 weeks)"></label><label>Number of people<input name="personen" type="number" min="1" max="10" value="1"></label></div>
 <label><span data-kl>Your message</span><textarea name="ziel" rows="4" data-kt placeholder="e.g. I will be on the island from Wednesday and run three times a week. How can I prepare for my half marathon with you?"></textarea></label>
 <label class="chk"><input type="checkbox" name="datenschutz" required><span>I have read the <a href="datenschutz.html" target="_blank">privacy policy</a> and agree that my details may be used to process my enquiry.</span></label>
 <button class="btn" type="submit">Send non-binding enquiry</button></form></div>
@@ -546,7 +545,7 @@ t.onclick=function(){var o=u.classList.toggle("open");t.setAttribute("aria-expan
 var sel=f.querySelector("[data-kp]"),z=f.querySelector("[data-kz]"),l=f.querySelector("[data-kl]"),t=f.querySelector("[data-kt]");
 var D1="Your message",P1="e.g. I will be on the island from Wednesday and run three times a week. How can I prepare for my half marathon with you?";
 function up(){var v=sel.value,on=v.indexOf("Online")===0,pt=v.indexOf("Personal Training")===0;
-z.hidden=on;[].forEach.call(z.querySelectorAll("input"),function(i){i.disabled=on});
+if(z){z.hidden=on;[].forEach.call(z.querySelectorAll("input"),function(i){i.disabled=on})}
 if(on){l.textContent="What is your goal? How are you currently training? How much time do you have each week, and what do you need support with?";t.placeholder="e.g. Goal: my first marathon in autumn. I have been running for two years and have 4–5 hours available per week."}
 else if(pt){l.textContent="What would you like to be better at after our session?";t.placeholder="e.g. Run the final kilometre with less loss of power."}
 else{l.textContent=D1;t.placeholder=P1}}
